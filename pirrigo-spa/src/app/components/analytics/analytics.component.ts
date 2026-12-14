@@ -49,8 +49,12 @@ export class AnalyticsComponent implements OnInit, AfterViewInit {
   loadAllCharts(): void {
     // ponytail: load all 5 charts in parallel — each is independent
     for (let id = 1; id <= 5; id++) {
+      // ids 1-3 are the 2d grouped bar charts (categories on the x-axis)
+      const grouped = id <= 3;
       this._api.loadChartByID(id, this.days).subscribe(data => {
-        this.chartData[id] = this._cts.transformChartDataForNgxChartsWithStringLabels(data)
+        this.chartData[id] = grouped
+          ? this._cts.transformForGroupedBars(data)
+          : this._cts.transformChartDataForNgxChartsWithStringLabels(data)
       })
     }
   }

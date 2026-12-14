@@ -41,4 +41,27 @@ export class ChartTransformService {
 
     return result
   }
+
+  // ngx-charts bar-*-2d puts each results item on the x-axis and draws its
+  // .series as the bars inside that band — so categories (zones/days) must be
+  // the outer level and the run-type series the inner bars. The line-chart
+  // transform above is the opposite orientation.
+  transformForGroupedBars(input: ChartData): NgxChartData[] {
+    const result: NgxChartData[] = [];
+    if (input == undefined) return result;
+    for (let i = 0; i < input.Labels.length; i++) {
+      const group = new NgxChartData();
+      group.name = String(input.Labels[i]);
+      group.label = group.name;
+      group.series = input.Series.map((s, si) => {
+        const pt = new NgxChartSeries();
+        pt.name = s;
+        pt.label = s;
+        pt.value = Number(input.Data[si][i]);
+        return pt;
+      });
+      result.push(group);
+    }
+    return result;
+  }
 }
