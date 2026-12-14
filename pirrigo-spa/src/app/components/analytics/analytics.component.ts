@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, AfterViewInit, ViewChild, ElementRef } from '@angular/core';
 import { ApiClientService } from 'src/app/services/apiclient.service';
 import { ChartTransformService } from 'src/app/services/chart-transform.service';
 
@@ -7,13 +7,21 @@ import { ChartTransformService } from 'src/app/services/chart-transform.service'
   templateUrl: './analytics.component.html',
   styleUrls: ['./analytics.component.css']
 })
-export class AnalyticsComponent implements OnInit {
+export class AnalyticsComponent implements OnInit, AfterViewInit {
 
   days = 14
 
-  chartData: Record<string, any> = {}
+  chartData: Record<number, any> = {}
 
-  colorScheme = 'viridis'
+  colorScheme = 'vivid'
+
+  // ngx-charts needs explicit pixel width; measure the chart area and keep it
+  // in sync via ResizeObserver (fires on window resize AND when this tab
+  // becomes visible — offsetWidth is 0 while the tab is hidden, which is why
+  // the old `[view]="[containerRef.offsetWidth, 350]"` rendered broken charts).
+  chartWidth = 600
+
+  @ViewChild('chartsArea') chartsArea?: ElementRef<HTMLElement>
 
   constructor(
     private _api: ApiClientService,
@@ -24,6 +32,19 @@ export class AnalyticsComponent implements OnInit {
     this.loadAllCharts()
   }
 
+  ngAfterViewInit(): void {
+    const ro = new ResizeObserver(() => this.measure())
+    ro.observe(this.chartsArea!.nativeElement)
+    this.measure()
+  }
+
+  measure(): void {
+    const w = Math.floor(this.chartsArea?.nativeElement?.clientWidth ?? 0)
+    if (w > 100) {
+      this.chartWidth = w
+    }
+  }
+
   loadAllCharts(): void {
     // ponytail: load all 5 charts in parallel — each is independent
     for (let id = 1; id <= 5; id++) {
@@ -31,5 +52,10 @@ export class AnalyticsComponent implements OnInit {
         this.chartData[id] = this._cts.transformChartDataForNgxChartsWithStringLabels(data)
       })
     }
+  }
+
+  hasData(id: number): boolean {
+    const d = this.chartData[id]
+    return Array.isArray(d) && d.some((s: any) => s.series && s.series.length > 0)
   }
 }

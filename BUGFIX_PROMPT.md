@@ -514,3 +514,25 @@ cd /Users/joe/Projects/pirrigo/pirrigo-spa && npx ng build 2>&1
 ---
 
 END OF BUG LIST
+
+---
+
+# PASS 2 — 2026-12-14 (UI/charts overhaul + demo mode)
+
+Backend:
+- `pirri/pirriWebManager.go`: `/` catch-all served index.html for EVERY path, so all .js/.css assets returned HTML and the SPA was completely broken. Now serves the real file from `pirrigo-spa/dist/pirrigo-spa/` when it exists, index.html otherwise (client-side routing preserved).
+- Demo DB (`pirrigo_demo_data.sqlite`): history timestamps shifted +1839 days (range now 2022→present) so all 5 charts have recent data; NULL station names populated.
+
+Frontend (Angular 18, Material 18 M2 API):
+- New theme `src/styles.scss` (green-600/amber-A400), replaces `styles.css`; angular-calendar CSS moved to angular.json styles array; Material Icons served locally (no Google Fonts).
+- New app shell (`app.component.html/css`): gradient header + tabbed card layout.
+- Analytics: chart width was `[view]="[containerRef.offsetWidth, 350]"` measured while the tab was hidden → 0-width broken charts. Replaced with ResizeObserver-driven `chartWidth`. Chart 3 (zone × DOW) was fetched but never rendered — now rendered. Empty-state messages added. All 5 charts render.
+- Stations: refresh button + dialog-close called `ngOnInit()`, which re-registered the polling `setInterval` every time (interval leak). Split into guarded `refresh()`. Queue ETA added the *current run's* remaining time to every queued job instead of each job's own duration, and mutated a shared moment — fixed. Station edit dialog: Friendly Name field was `hidden` (names could never be set), duplicate `zone_notes` id removed.
+- Calendar: event titles embedded `JSON.stringify(event)` after `<br>`s (visible garbage + XSS-ish surface); schedule now rides on `event.meta`. Added week navigation (prev/today/next). Day toggles restyled. Timepicker prefills on edit.
+- History/Logs/Settings: card headers, icon-button refresh, inline `<style>` blocks removed, prettier date formatting.
+- chart-transform.service: removed console.logs and dead moment-based variant.
+
+Build: `ng build` clean, 1.88 MB initial / 367 kB transfer. Go build clean (go 1.25).
+
+Demo mode: `./run-demo.sh` (see README).
+

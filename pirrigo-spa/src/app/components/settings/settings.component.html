@@ -1,35 +1,28 @@
 <mat-card>
-    <mat-card-title>
-        Settings
-    </mat-card-title>
-    <br />
-    <p *ngIf="gpioCurrentCommon != undefined">
-        GPIO for Common: {{gpioCurrentCommon.GPIO}}
+    <div class="card-head">
+        <mat-card-title>
+            <mat-icon class="title-icon">settings</mat-icon>
+            Settings
+        </mat-card-title>
+        <div class="head-actions">
+            <button mat-icon-button (click)="ngOnInit()" aria-label="Refresh settings">
+                <mat-icon>refresh</mat-icon>
+            </button>
+        </div>
+    </div>
+
+    <p class="settings-line" *ngIf="gpioCurrentCommon != undefined">
+        GPIO for common wire: <strong>{{gpioCurrentCommon.GPIO}}</strong>
     </p>
+
     <p *ngIf="gpioList != undefined">
         <mat-form-field appearance="outline">
             <mat-label>Select GPIO for Common Wire</mat-label>
-            <mat-select placeholder="{{gpioCurrentCommon.GPIO}}" (selectionChange)="setCommon($event.value)">
+            <mat-select placeholder="{{gpioCurrentCommon?.GPIO}}" (selectionChange)="setCommon($event.value)">
                 <mat-option *ngFor="let gpio of gpioList" [value]="gpio.GPIO">
                     {{gpio.GPIO}}
                 </mat-option>
             </mat-select>
         </mat-form-field>
     </p>
-    <style>
-        .refresh-button {
-            position: fixed;
-
-            /* position: absolute; */
-            right: 50%;
-            z-index: 1000;
-            /* float: right; */
-            bottom: 3em;
-        }
-    </style>
-    <div class="control-buttons">
-        <button class="refresh-button" (click)=" ngOnInit()" mat-fab color="accent" aria-label="Refresh data">
-            <mat-icon>refresh</mat-icon>
-        </button>
-    </div>
 </mat-card>

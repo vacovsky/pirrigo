@@ -38,9 +38,18 @@ func StartPirriWebApp() {
 		(w).Header().Set("Access-Control-Allow-Origin", "*")
 		(w).Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS, PUT, PATCH, DELETE")
 		(w).Header().Set("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept")
-		// ponytail: serve index.html for ANY path — Angular handles client-side routing
-		SPAPath := "pirrigo-spa/dist/pirrigo-spa/index.html"
-		http.ServeFile(w, r, SPAPath)
+		// SPA fallback: serve the real file if it exists in the dist dir,
+		// otherwise index.html so Angular client-side routing works.
+		// (Serving index.html for everything would break .js/.css/assets.)
+		SPAPath := "pirrigo-spa/dist/pirrigo-spa/"
+		candidate := SPAPath + strings.TrimPrefix(r.URL.Path, "/")
+		if r.URL.Path != "/" {
+			if fi, err := os.Stat(candidate); err == nil && !fi.IsDir() {
+				http.ServeFile(w, r, candidate)
+				return
+			}
+		}
+		http.ServeFile(w, r, SPAPath+"index.html")
 	})
 
 	// routes to the login page if not authenticated, to the main /home otherwise

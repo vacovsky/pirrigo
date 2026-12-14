@@ -1,11 +1,112 @@
+mat-card {
+  margin-bottom: 20px;
+}
 
+.card-head mat-card-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.2rem;
+}
 
-h3 {
-    margin: 0 0 10px;
+.title-icon {
+  color: #2e7d32;
+}
+
+/* the timepicker popup must render above the dialog overlay */
+::ng-deep ngx-material-timepicker-container {
+  z-index: 9999 !important;
+}
+
+/* ---- schedule dialog ---- */
+
+.zone-info {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.zone-chip {
+  background: #e8f5e9;
+  color: #2e7d32;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.day-toggles {
+  margin: 4px 0 16px;
+
+  mat-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+    color: rgba(0, 0, 0, 0.6);
   }
-  
-  pre {
-    background-color: #f5f5f5;
-    padding: 15px;
+}
+
+.day-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.day-toggle {
+  border: 1px solid rgba(0, 0, 0, 0.23);
+  background: #fff;
+  color: rgba(0, 0, 0, 0.6);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+
+  &:hover {
+    border-color: #2e7d32;
+    color: #2e7d32;
   }
 
+  &.on {
+    background: #2e7d32;
+    border-color: #2e7d32;
+    color: #fff;
+  }
+}
+
+.duration-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 4px;
+
+  mat-label {
+    font-size: 0.85rem;
+    color: rgba(0, 0, 0, 0.6);
+  }
+
+  mat-slider {
+    width: 240px;
+  }
+
+  span {
+    font-size: 0.85rem;
+    white-space: nowrap;
+    color: rgba(0, 0, 0, 0.75);
+  }
+}
+
+/* ---- week view ---- */
+
+::ng-deep .cal-week-view {
+  .cal-hour-odd {
+    background: rgba(46, 125, 50, 0.03);
+  }
+
+  .cal-event {
+    border-radius: 6px;
+    font-weight: 500;
+  }
+}

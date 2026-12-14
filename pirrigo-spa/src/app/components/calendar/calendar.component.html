@@ -1,19 +1,24 @@
-<!-- <button mat-button (click)="openDialog()">Launch dialog</button> -->
-
 <mat-card>
-    <div class="control-buttons">
-        <button (click)=" ngOnInit()" mat-fab color="accent" aria-label="Refresh data">
-            <mat-icon>refresh</mat-icon>
-        </button>
-        &nbsp;
-        <button (click)="openNewScheduleDialog()" mat-fab color="accent" aria-label="Close Edit Schedule Dialog">
-            <mat-icon>add</mat-icon>
-        </button>
+    <div class="card-head">
+        <mat-card-title>
+            <mat-icon class="title-icon">event</mat-icon>
+            Scheduling
+        </mat-card-title>
+        <div class="head-actions">
+            <button mat-icon-button (click)="prevWeek()" aria-label="Previous week">
+                <mat-icon>chevron_left</mat-icon>
+            </button>
+            <button mat-stroked-button (click)="today()">Today</button>
+            <button mat-icon-button (click)="nextWeek()" aria-label="Next week">
+                <mat-icon>chevron_right</mat-icon>
+            </button>
+            <button mat-icon-button color="primary" (click)="openNewScheduleDialog()" aria-label="New schedule">
+                <mat-icon>add_circle</mat-icon>
+            </button>
+        </div>
     </div>
-    <mat-card-title>Scheduling
-
-    </mat-card-title>
-
 
     <mwl-calendar-week-view *ngIf="events != undefined"
         [viewDate]="viewDate" (eventClicked)="eventClicked($event)" [events]="events">
+    </mwl-calendar-week-view>
+</mat-card>

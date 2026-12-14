@@ -25,6 +25,9 @@ export class StationsComponent implements OnInit {
   runQueue: StationRunJob[] = [];
   runRequest: StationRunRequestBody;
 
+  // ponytail: guard so refresh clicks don't stack duplicate polling intervals
+  private statusPoll?: number;
+
   constructor(
     private _api: ApiClientService,
     private _globals: GlobalsService,
@@ -32,15 +35,26 @@ export class StationsComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    this.refresh()
+  }
+
+  refresh(): void {
     this.loadStations().then(() => {
       this.loadStationRunStatus().then(() => {
         this.loadStationsRunQueue()
       })
     })
-    setInterval(() => {
-      this.loadStationRunStatus();
-      this.loadStationsRunQueue()
-    }, this._globals.statusRefreshRateMs);
+    if (!this.statusPoll) {
+      this.statusPoll = window.setInterval(() => {
+        this.loadStationRunStatus();
+        this.loadStationsRunQueue()
+      }, this._globals.statusRefreshRateMs)
+    }
+  }
+
+  isStationRunning(station: Station): boolean {
+    return this.status != undefined && station.ID == this.status.StationID &&
+      this.stationProgressBar != undefined
   }
 
 
@@ -60,24 +74,19 @@ export class StationsComponent implements OnInit {
   }
 
   async loadStationsRunQueue() {
-    if (this.status != undefined) {
-      this._api.getStationRunQueue().subscribe((data) => {
-        let totalSeconds: number = 0;
-        let currentRunRemainingSec: number = this.findDateDiffInSeconds(this.status.StartTime, this.status.Duration)
-        totalSeconds += currentRunRemainingSec
-        let qi = 0
-        for (let job of data) {
-          if (this.status != undefined) {
-            let now = moment(new Date())
-            job.startTime = now.add(totalSeconds, "s").fromNow()
-            totalSeconds += currentRunRemainingSec
-            job.queueIndex = qi
-            qi++
-          }
-        }
-        this.runQueue = data
-      })
+    if (this.status == undefined) {
+      return
     }
+    this._api.getStationRunQueue().subscribe((data) => {
+      // remaining time of the current run, then each queued job's own duration
+      let totalSeconds = this.status.IsIdle ? 0 : this.findDateDiffInSeconds(this.status.StartTime, this.status.Duration)
+      data.forEach((job, qi) => {
+        job.queueIndex = qi
+        job.startTime = moment().add(totalSeconds, "s").fromNow()
+        totalSeconds += job.stationSchedule?.Duration ?? 0
+      })
+      this.runQueue = data
+    })
   }
 
   async loadStationRunStatus() {

@@ -1,85 +1,125 @@
-<mat-card>
-  <div class="control-buttons">
-    <button (click)="loadAllCharts()" mat-fab color="accent" aria-label="Refresh data">
+<div class="analytics-toolbar card-head">
+  <mat-card-title>
+    <mat-icon class="title-icon">insights</mat-icon>
+    Watering Analytics
+  </mat-card-title>
+  <div class="toolbar-controls">
+    <span class="days-label">Last</span>
+    <mat-form-field appearance="outline" class="days-field">
+      <input matInput type="number" [(ngModel)]="days" (keyup.enter)="loadAllCharts()" (blur)="loadAllCharts()"
+        min="1" max="365" aria-label="Number of days">
+    </mat-form-field>
+    <span class="days-label">days</span>
+    <button mat-icon-button (click)="loadAllCharts()" aria-label="Refresh charts">
       <mat-icon>refresh</mat-icon>
     </button>
-    <mat-form-field appearance="fill" class="days-selector">
-      <mat-label>Days</mat-label>
-      <input matInput type="number" [(ngModel)]="days" (blur)="loadAllCharts()" min="1" max="365">
-    </mat-form-field>
+  </div>
+</div>
+
+<div class="charts-area" #chartsArea>
+
+  <mat-card class="chart-card">
+    <div class="chart-title">
+      <mat-icon>show_chart</mat-icon>
+      <div>
+        <h3>Daily Summary</h3>
+        <p>Total minutes watered per day</p>
+      </div>
+    </div>
+    <ngx-charts-line-chart *ngIf="hasData(5); else noData"
+      [view]="[chartWidth, 340]"
+      [scheme]="colorScheme" [legend]="false"
+      [xAxis]="true" [yAxis]="true"
+      [showXAxisLabel]="true" [showYAxisLabel]="true"
+      xAxisLabel="Date" yAxisLabel="Minutes"
+      [timeline]="true" [curve]="true"
+      [results]="chartData[5]">
+    </ngx-charts-line-chart>
+  </mat-card>
+
+  <div class="chart-row">
+    <mat-card class="chart-card half">
+      <div class="chart-title">
+        <mat-icon>bar_chart</mat-icon>
+        <div>
+          <h3>By Zone</h3>
+          <p>Scheduled vs. manual runs</p>
+        </div>
+      </div>
+      <ngx-charts-bar-vertical *ngIf="hasData(1); else noData"
+        [view]="[chartWidth / 2, 320]"
+        [scheme]="colorScheme" [legend]="true"
+        [xAxis]="true" [yAxis]="true"
+        [showXAxisLabel]="true" [showYAxisLabel]="true"
+        xAxisLabel="Zone" yAxisLabel="Minutes"
+        [roundDomains]="true"
+        [results]="chartData[1]">
+      </ngx-charts-bar-vertical>
+    </mat-card>
+
+    <mat-card class="chart-card half">
+      <div class="chart-title">
+        <mat-icon>today</mat-icon>
+        <div>
+          <h3>By Day of Week</h3>
+          <p>When the system waters</p>
+        </div>
+      </div>
+      <ngx-charts-bar-vertical *ngIf="hasData(2); else noData"
+        [view]="[chartWidth / 2, 320]"
+        [scheme]="colorScheme" [legend]="true"
+        [xAxis]="true" [yAxis]="true"
+        [showXAxisLabel]="true" [showYAxisLabel]="true"
+        xAxisLabel="Day" yAxisLabel="Minutes"
+        [roundDomains]="true"
+        [results]="chartData[2]">
+      </ngx-charts-bar-vertical>
+    </mat-card>
   </div>
 
-  <mat-tab-group>
-    <mat-tab>
-      <ng-template mat-tab-label>
-        <mat-icon class="tab-icon">bar_chart</mat-icon>
-        Daily Summary
-      </ng-template>
-      <hr />
-      <div #containerRef>
-        <ngx-charts-line-chart *ngIf="chartData[5]"
-          [view]="[containerRef.offsetWidth, 350]"
-          [scheme]="colorScheme" [legend]="true"
-          [xAxis]="true" [yAxis]="true"
-          [showXAxisLabel]="true" [showYAxisLabel]="true"
-          xAxisLabel="Date" yAxisLabel="Minutes"
-          [timeline]="true" [results]="chartData[5]">
-        </ngx-charts-line-chart>
+  <mat-card class="chart-card">
+    <div class="chart-title">
+      <mat-icon>grid_on</mat-icon>
+      <div>
+        <h3>Zone × Day of Week</h3>
+        <p>Minutes per zone, per day</p>
       </div>
-    </mat-tab>
+    </div>
+    <ngx-charts-bar-vertical *ngIf="hasData(3); else noData"
+      [view]="[chartWidth, 340]"
+      [scheme]="colorScheme" [legend]="true"
+      [xAxis]="true" [yAxis]="true"
+      [showXAxisLabel]="true" [showYAxisLabel]="true"
+      xAxisLabel="Day" yAxisLabel="Minutes"
+      [roundDomains]="true"
+      [results]="chartData[3]">
+    </ngx-charts-bar-vertical>
+  </mat-card>
 
-    <mat-tab>
-      <ng-template mat-tab-label>
-        <mat-icon class="tab-icon">bar_chart</mat-icon>
-        By Station
-      </ng-template>
-      <hr />
-      <div #containerRef>
-        <ngx-charts-bar-vertical *ngIf="chartData[1]"
-          [view]="[containerRef.offsetWidth, 350]"
-          [scheme]="colorScheme" [legend]="true"
-          [xAxis]="true" [yAxis]="true"
-          [showXAxisLabel]="true" [showYAxisLabel]="true"
-          xAxisLabel="Station" yAxisLabel="Minutes"
-          [results]="chartData[1]">
-        </ngx-charts-bar-vertical>
+  <mat-card class="chart-card">
+    <div class="chart-title">
+      <mat-icon>schedule</mat-icon>
+      <div>
+        <h3>Time of Day</h3>
+        <p>Minutes watered per hour, by zone</p>
       </div>
-    </mat-tab>
+    </div>
+    <ngx-charts-line-chart *ngIf="hasData(4); else noData"
+      [view]="[chartWidth, 340]"
+      [scheme]="colorScheme" [legend]="true"
+      [xAxis]="true" [yAxis]="true"
+      [showXAxisLabel]="true" [showYAxisLabel]="true"
+      xAxisLabel="Hour" yAxisLabel="Minutes"
+      [curve]="true" [gradient]="true"
+      [results]="chartData[4]">
+    </ngx-charts-line-chart>
+  </mat-card>
 
-    <mat-tab>
-      <ng-template mat-tab-label>
-        <mat-icon class="tab-icon">today</mat-icon>
-        By Day of Week
-      </ng-template>
-      <hr />
-      <div #containerRef>
-        <ngx-charts-bar-vertical *ngIf="chartData[2]"
-          [view]="[containerRef.offsetWidth, 350]"
-          [scheme]="colorScheme" [legend]="true"
-          [xAxis]="true" [yAxis]="true"
-          [showXAxisLabel]="true" [showYAxisLabel]="true"
-          xAxisLabel="Day" yAxisLabel="Minutes"
-          [results]="chartData[2]">
-        </ngx-charts-bar-vertical>
-      </div>
-    </mat-tab>
+</div>
 
-    <mat-tab>
-      <ng-template mat-tab-label>
-        <mat-icon class="tab-icon">hourglass_bottom</mat-icon>
-        By Hour
-      </ng-template>
-      <hr />
-      <div #containerRef>
-        <ngx-charts-line-chart *ngIf="chartData[4]"
-          [view]="[containerRef.offsetWidth, 350]"
-          [scheme]="colorScheme" [legend]="true"
-          [xAxis]="true" [yAxis]="true"
-          [showXAxisLabel]="true" [showYAxisLabel]="true"
-          xAxisLabel="Hour" yAxisLabel="Minutes"
-          [timeline]="true" [results]="chartData[4]">
-        </ngx-charts-line-chart>
-      </div>
-    </mat-tab>
-  </mat-tab-group>
-</mat-card>
+<ng-template #noData>
+  <div class="no-data">
+    <mat-icon>water_drop</mat-icon>
+    <p>No run data in the last {{ days }} days.</p>
+  </div>
+</ng-template>

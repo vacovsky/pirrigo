@@ -1,15 +1,62 @@
+.app-shell {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 55%, #43a047 100%);
+  color: #fff;
+  padding: 16px 28px;
+  box-shadow: 0 2px 12px rgba(20, 50, 25, 0.3);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.brand-icon {
+  font-size: 40px;
+  width: 40px;
+  height: 40px;
+  opacity: 0.95;
+}
+
+.brand-name {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.brand-tag {
+  font-size: 0.75rem;
+  opacity: 0.75;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.app-content {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 24px auto 56px;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
 .main-card {
-    max-width: 97%;
-    /* box-shadow: 1px 1px 1px 0px; */
-  }
-  
-  .mat-tab-group {
-    margin-bottom: 48px;
-  }
+  border-radius: 16px;
+}
 
+.tab-icon {
+  margin-right: 8px;
+}
 
-  .tab-icon {
-    margin-right: 8px;
-  }
-
-  
+.mat-tab-label {
+  min-width: 110px;
+}

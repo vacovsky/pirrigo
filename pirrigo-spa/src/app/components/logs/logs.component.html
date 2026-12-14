@@ -1,32 +1,31 @@
 <mat-card>
-    <style>
-        .refresh-button {
-            position: fixed;
-
-            /* position: absolute; */
-            right: 50%;
-            z-index: 1000;
-            /* float: right; */
-            bottom: 3em;
-        }
-    </style>
-    <mat-card-title>
-        Logs (systemd)
-    </mat-card-title>
-    <table mat-table #table [dataSource]="logs" class="mat-elevation-z8">
+    <div class="card-head">
+        <mat-card-title>
+            <mat-icon class="title-icon">article</mat-icon>
+            Logs (systemd)
+        </mat-card-title>
+        <div class="head-actions">
+            <button mat-icon-button (click)="ngOnInit()" aria-label="Refresh logs">
+                <mat-icon>refresh</mat-icon>
+            </button>
+        </div>
+    </div>
+    <table mat-table #table [dataSource]="logs" class="mat-elevation-z0">
         <ng-container matColumnDef="time">
             <th mat-header-cell *matHeaderCellDef> Time </th>
             <td mat-cell *matCellDef="let element"> {{element.time}} </td>
         </ng-container>
 
         <ng-container matColumnDef="level">
-            <th mat-header-cell *matHeaderCellDef> Log Level </th>
-            <td mat-cell *matCellDef="let element"> {{element.level}} </td>
+            <th mat-header-cell *matHeaderCellDef> Level </th>
+            <td mat-cell *matCellDef="let element">
+                <span class="log-level" [attr.data-level]="element.level">{{element.level}}</span>
+            </td>
         </ng-container>
 
         <ng-container matColumnDef="message">
             <th mat-header-cell *matHeaderCellDef> Message </th>
-            <td mat-cell *matCellDef="let element"> {{element.message}} </td>
+            <td mat-cell *matCellDef="let element" class="log-message"> {{element.message}} </td>
         </ng-container>
 
         <ng-container matColumnDef="application">
@@ -42,9 +41,4 @@
         <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
         <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
     </table>
-    <div class="control-buttons">
-        <button class="refresh-button" (click)=" ngOnInit()" mat-fab color="accent" aria-label="Refresh data">
-            <mat-icon>refresh</mat-icon>
-        </button>
-    </div>
 </mat-card>

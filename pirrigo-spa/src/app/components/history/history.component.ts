@@ -21,7 +21,7 @@ export class HistoryComponent implements OnInit {
   }
 
   parseDateTimeForHumans(date: Date): string {
-    return `${moment(date).fromNow()} (${date})`
+    return `${moment(date).format('MMM D, YYYY h:mma')} · ${moment(date).fromNow()}`
   }
 
   loadHistory() {

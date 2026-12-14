@@ -34,6 +34,24 @@ Irrigation and garden management application, in Go and Angular 13.  Based on <a
 - Estimate monthly costs to operate your irrigation system
 - Using WeatherUnderground, leverage current weather data to automatically regulate watering (increase in heat waves, reduce when rain will do the job for you)
 
+## Demo Mode
+
+Want to poke around the UI without wiring up GPIOs?
+
+```bash
+./run-demo.sh
+```
+
+Starts the server on http://localhost:8090 with `PIRRIGO_SIMULATE_GPIO=true` and a bundled demo database (`pirrigo_demo_data.sqlite` — six zones, years of fake watering history). Nothing touches real hardware. Point `PIRRIGO_BIN` at a different binary if needed (e.g. `PIRRIGO_BIN=./pirrigo-arm7`).
+
+Real use is unchanged — run the binary however you always do. The demo script only sets env vars:
+
+| Variable | Demo value | Real use |
+|---|---|---|
+| `PIRRIGO_SIMULATE_GPIO` | `true` | unset / `false` (real GPIO) |
+| `PIRRIGO_DB_PATH` | `./pirrigo_demo_data.sqlite` | your production DB |
+| `PIRRIGO_WEB_PORT` | `8090` | whatever you use |
+
 ## Setup
 
 ### Clone repository to your Pi

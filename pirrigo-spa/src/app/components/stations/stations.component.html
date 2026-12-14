@@ -1,97 +1,101 @@
-<mat-card *ngIf="runQueue.length > 0 || (status != undefined && !status.IsIdle)">
-    <mat-card-title>
-        Jobs
-        <p *ngIf="status != undefined && stationProgressBar != undefined">
-            <mat-progress-bar mode="determinate" [value]="stationProgressBar.percentComplete">
-            </mat-progress-bar>
-        </p>
-    </mat-card-title>
-    <p *ngIf="status != undefined">
-        <button (click)=" cancelRunStation()">
-            <mat-icon>stop</mat-icon>
-        </button>&nbsp;&nbsp;
-        Current Zone Run is {{stationProgressBar.percentComplete}}% complete (about {{ (this.status.Duration / 60) -
-        getPercentComplete(stationProgressBar.percentComplete) }} minutes remain)
-    </p>
-    <br />
-    <br />
-    <div *ngIf="runQueue.length">
-        <p>Next up:</p>
-        <mat-selection-list [multiple]=" false">
-            <mat-list-option *ngFor="let job of runQueue" [value]="job">
-                <p>
-                    <button (click)="cancelJobInQueue(job.queueIndex)">
-                        <mat-icon>cancel</mat-icon>
-                    </button> &nbsp; &nbsp;
-                    Position in Queue: {{ job.queueIndex }}&nbsp; &nbsp; &nbsp; &nbsp; Station {{job.station.ID}},
-                    starting
-                    {{job.startTime}}
-                </p>
-            </mat-list-option>
-        </mat-selection-list>
+<mat-card class="jobs-card" *ngIf="runQueue.length > 0 || (status != undefined && !status.IsIdle)">
+    <div class="card-head">
+        <mat-card-title>
+            <mat-icon class="title-icon">run_circle</mat-icon>
+            Active Jobs
+        </mat-card-title>
+    </div>
+
+    <div class="current-run" *ngIf="status != undefined && !status.IsIdle && stationProgressBar != undefined">
+        <div class="run-line">
+            <span>
+                Zone {{ status.StationID }} is running —
+                <strong>{{ stationProgressBar.percentComplete }}%</strong> complete,
+                about {{ (status.Duration / 60) - getPercentComplete(stationProgressBar.percentComplete) | number:'1.0-1' }}
+                min remaining
+            </span>
+            <button mat-stroked-button color="warn" (click)="cancelRunStation()">
+                <mat-icon>stop</mat-icon>
+                Stop
+            </button>
+        </div>
+        <mat-progress-bar mode="determinate" [value]="stationProgressBar.percentComplete"></mat-progress-bar>
+    </div>
+
+    <div class="queue" *ngIf="runQueue.length">
+        <h4>Up next</h4>
+        <div class="queue-row" *ngFor="let job of runQueue">
+            <span class="queue-pos">{{ job.queueIndex + 1 }}</span>
+            <span class="queue-label">Zone {{ job.station.ID }}<ng-container *ngIf="job.station.Name"> — {{ job.station.Name }}</ng-container></span>
+            <span class="queue-eta">{{ job.startTime }}</span>
+            <button mat-icon-button color="warn" (click)="cancelJobInQueue(job.queueIndex)"
+                [attr.aria-label]="'Remove zone ' + job.station.ID + ' from queue'">
+                <mat-icon>remove_circle_outline</mat-icon>
+            </button>
+        </div>
     </div>
 </mat-card>
 
 <mat-card>
-    <mat-card-title>Zones</mat-card-title>
-    <mat-accordion *ngIf="stations != undefined">
-        <mat-expansion-panel (afterExpand)="runRequestRunTime = 15" *ngFor="let station of stations" hideToggle>
+    <div class="card-head">
+        <mat-card-title>
+            <mat-icon class="title-icon">water_drop</mat-icon>
+            Zones
+        </mat-card-title>
+        <div class="head-actions">
+            <button mat-icon-button (click)="refresh()" aria-label="Refresh zones">
+                <mat-icon>refresh</mat-icon>
+            </button>
+            <button mat-icon-button color="primary" (click)="openNewStationDialog()" aria-label="Add zone">
+                <mat-icon>add_circle</mat-icon>
+            </button>
+        </div>
+    </div>
+
+    <mat-accordion *ngIf="stations != undefined" class="zone-accordion">
+        <mat-expansion-panel *ngFor="let station of stations" hideToggle>
             <mat-expansion-panel-header>
                 <mat-panel-title>
-                    <p>
-                        Zone {{station.ID}}
-                        &nbsp;
-                        &nbsp;
-                    </p>
-                    <p>
-                        <mat-spinner class="spinner-pad-left" *ngIf="status != undefined && station.ID == status.StationID &&
-                            stationProgressBar != undefined" [diameter]="70"></mat-spinner>
-                    </p>
+                    <span class="zone-name">{{ station.Name || ('Zone ' + station.ID) }}</span>
+                    <mat-spinner *ngIf="isStationRunning(station)" [diameter]="22" class="zone-spinner"></mat-spinner>
                 </mat-panel-title>
                 <mat-panel-description>
-                    <p>
-                        Name:{{station.Name}}; GPIO: {{station.GPIO}}; Notes: {{station.Notes}};
-                    </p>
+                    <span class="zone-meta">GPIO {{ station.GPIO || '—' }}</span>
+                    <span class="zone-notes" *ngIf="station.Notes">{{ station.Notes }}</span>
                 </mat-panel-description>
             </mat-expansion-panel-header>
-            <p *ngIf="status != undefined && station.ID == status.StationID &&
-                stationProgressBar != undefined">
-                <mat-progress-bar mode="determinate" [value]="stationProgressBar.percentComplete">
-                </mat-progress-bar>
-                {{stationProgressBar.percentComplete}}% complete
-            </p>
-            <span>
-                <button *ngIf="status != undefined && station.ID == status.StationID &&
-                stationProgressBar != undefined" (click)=" cancelRunStation()">
-                    <mat-icon>stop</mat-icon>
-                </button>
-                &nbsp;
-                <button (click)="runStation(station.ID, runRequestRunTime * 60)">
+
+            <div class="run-progress" *ngIf="isStationRunning(station)">
+                <mat-progress-bar mode="determinate" [value]="stationProgressBar.percentComplete"></mat-progress-bar>
+                <span>{{ stationProgressBar.percentComplete }}% complete</span>
+            </div>
+
+            <p class="zone-description" *ngIf="station.Description">{{ station.Description }}</p>
+
+            <div class="zone-actions">
+                <div class="slider-group">
+                    <label>Run time: <strong>{{ runRequestRunTime }} min</strong></label>
+                    <mat-slider [discrete]="true" [displayWith]="formatSliderLabel"
+                        [attr.aria-label]="'Run duration for ' + (station.Name || ('zone ' + station.ID))">
+                        <input matSliderThumb min="1" max="120" step="1" [value]="runRequestRunTime"
+                            (change)="updateSliderValue($event)">
+                    </mat-slider>
+                </div>
+                <button mat-flat-button color="primary" *ngIf="!isStationRunning(station)"
+                    (click)="runStation(station.ID, runRequestRunTime * 60)">
                     <mat-icon>play_arrow</mat-icon>
+                    Run {{ runRequestRunTime }} min
                 </button>
-            </span>
-            &nbsp;
-            <mat-slider>
-                 <input matSliderThumb (change)="updateSliderValue($event)" min="1" max="120" step="1" [value]="runRequestRunTime">
-            </mat-slider>
-            <p>
-                {{station.Description}}
-                <button style="float: right;" (click)=" stationEditClicked(station)" mat-fab color="accent"
-                    aria-label="Refresh data">
+                <button mat-stroked-button color="warn" *ngIf="isStationRunning(station)" (click)="cancelRunStation()">
+                    <mat-icon>stop</mat-icon>
+                    Stop
+                </button>
+                <span class="spacer"></span>
+                <button mat-icon-button (click)="stationEditClicked(station)"
+                    [attr.aria-label]="'Edit ' + (station.Name || ('zone ' + station.ID))">
                     <mat-icon>edit</mat-icon>
                 </button>
-            </p>
-
+            </div>
         </mat-expansion-panel>
     </mat-accordion>
-
-    <div class="control-buttons">
-        <button class="refresh-button" (click)=" ngOnInit()" mat-fab color="accent" aria-label="Refresh data">
-            <mat-icon>refresh</mat-icon>
-        </button>
-        &nbsp;
-        <button (click)="openNewStationDialog()" mat-fab color="accent" aria-label="Add station">
-            <mat-icon>add</mat-icon>
-        </button>
-    </div>
 </mat-card>
