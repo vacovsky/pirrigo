@@ -20,3 +20,15 @@ func weatherCurrentWeb(rw http.ResponseWriter, req *http.Request) {
 	}
 	io.WriteString(rw, "{ \"weather\": "+string(blob)+"}")
 }
+
+func weatherRainWeb(rw http.ResponseWriter, req *http.Request) {
+	rs := weather.Service().RainSkip()
+	blob, err := json.Marshal(rs)
+	if err != nil {
+		logging.Service().LogError("Unable to marshal rain status.",
+			zap.String("error", err.Error()))
+		return
+	}
+	rw.Header().Set("Content-Type", "application/json")
+	io.WriteString(rw, string(blob))
+}

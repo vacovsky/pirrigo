@@ -8,6 +8,7 @@ import (
 
 	"github.com/vacovsky/pirrigo/data"
 	"github.com/vacovsky/pirrigo/logging"
+	"github.com/vacovsky/pirrigo/weather"
 	"go.uber.org/zap"
 )
 
@@ -67,6 +68,14 @@ func StartTaskMonitor() {
 }
 
 func sendFoundScheduleItems(items []StationSchedule) {
+	// rain-skip: check the yard's Tempest station once per batch, before any zone runs.
+	// Fail-open — if the weather source is down, watering proceeds normally.
+	if rs := weather.Service().RainSkip(); rs.Skip {
+		logging.Service().LogEvent("Skipping scheduled watering — rain",
+			zap.String("reason", rs.Reason),
+			zap.Int("schedules", len(items)))
+		return
+	}
 	for i := range items {
 		task := Task{StationSchedule: items[i]}
 		err := data.Service().DB.Where(Station{ID: task.StationSchedule.StationID}).Find(&task.Station).Error

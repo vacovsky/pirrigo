@@ -49,6 +49,7 @@ var (
 
 		// weather
 		"/weather/current": weatherCurrentWeb,
+		"/weather/rain":    weatherRainWeb,
 
 		// station
 		"/station/run":    stationRunWeb,

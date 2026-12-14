@@ -52,6 +52,24 @@ Real use is unchanged — run the binary however you always do. The demo script 
 | `PIRRIGO_DB_PATH` | `./pirrigo_demo_data.sqlite` | your production DB |
 | `PIRRIGO_WEB_PORT` | `8090` | whatever you use |
 
+## Rain Skip (Tempest via Home Assistant)
+
+When configured, PirriGo checks your yard's WeatherFlow Tempest station through the local Home Assistant API (LAN-only, no cloud) before each scheduled-watering batch, and skips when:
+
+- it's raining now (intensity ≥ 0.02 in/hr), or
+- the station's recent precip total ≥ threshold (default 0.05 in)
+
+**Fail-open by design:** no token, unreachable HA, or stale data (>30 min) → watering proceeds normally. Irrigation never silently stops because a weather source is down.
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `PIRRIGO_HA_TOKEN` | *(empty — feature off)* | HA long-lived access token; required |
+| `PIRRIGO_HA_URL` | `http://192.168.86.26:8123` | Home Assistant URL |
+| `PIRRIGO_TEMPEST_SENSOR` | `st_00213436` | station sensor prefix |
+| `PIRRIGO_RAIN_SKIP_IN` | `0.05` | skip threshold, inches of precip |
+
+See the live decision: `curl http://<host>:8090/weather/rain`. Every skip is logged as "Skipping scheduled watering — rain". On the Pi, add `PIRRIGO_HA_TOKEN` to your systemd unit (`Environment=` or `EnvironmentFile=`) — nothing else changes.
+
 ## Setup
 
 ### Clone repository to your Pi
