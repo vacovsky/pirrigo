@@ -20,12 +20,14 @@ export class ChartTransformService {
 
         data.series = [];
         data.name = series;
+        data.label = series;
 
         while (dataCounter < input.Data[counter].length) {
           let seriesData = new NgxChartSeries();
           // ponytail: String() keeps numeric labels (station IDs) ordinal — ngx-charts would
           // otherwise pick a linear x-scale and bar bands break
           seriesData.name = String(input.Labels[dataCounter])
+          seriesData.label = seriesData.name
           seriesData.value = Number(input.Data[counter][dataCounter])
           data.series.push(seriesData)
           dataCounter++;

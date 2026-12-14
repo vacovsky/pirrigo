@@ -32,7 +32,7 @@
       [xAxis]="true" [yAxis]="true"
       [showXAxisLabel]="true" [showYAxisLabel]="true"
       xAxisLabel="Date" yAxisLabel="Minutes"
-      [timeline]="true"
+      [timeline]="true" [xAxisTickFormatting]="dateTick"
       [results]="chartData[5]">
     </ngx-charts-line-chart>
   </mat-card>
@@ -52,6 +52,7 @@
         [xAxis]="true" [yAxis]="true"
         [showXAxisLabel]="true" [showYAxisLabel]="true"
         xAxisLabel="Zone" yAxisLabel="Minutes"
+        [groupPadding]="4" [barPadding]="2"
         [roundDomains]="true"
         [results]="chartData[1]">
       </ngx-charts-bar-vertical-2d>
@@ -71,6 +72,7 @@
         [xAxis]="true" [yAxis]="true"
         [showXAxisLabel]="true" [showYAxisLabel]="true"
         xAxisLabel="Day" yAxisLabel="Minutes"
+        [groupPadding]="4" [barPadding]="2"
         [roundDomains]="true"
         [results]="chartData[2]">
       </ngx-charts-bar-vertical-2d>
@@ -91,6 +93,7 @@
       [xAxis]="true" [yAxis]="true"
       [showXAxisLabel]="true" [showYAxisLabel]="true"
       xAxisLabel="Day" yAxisLabel="Minutes"
+      [groupPadding]="4" [barPadding]="2"
       [roundDomains]="true"
       [results]="chartData[3]">
     </ngx-charts-bar-vertical-2d>
@@ -110,7 +113,7 @@
       [xAxis]="true" [yAxis]="true"
       [showXAxisLabel]="true" [showYAxisLabel]="true"
       xAxisLabel="Hour" yAxisLabel="Minutes"
-      [gradient]="true"
+      [gradient]="true" [xAxisTickFormatting]="hourTick"
       [results]="chartData[4]">
     </ngx-charts-line-chart>
   </mat-card>

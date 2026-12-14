@@ -59,4 +59,8 @@ export class AnalyticsComponent implements OnInit, AfterViewInit {
     const d = this.chartData[id]
     return Array.isArray(d) && d.some((s: any) => s.series && s.series.length > 0)
   }
+
+  // ponytail: short tick labels so dense x-axes don't overlap
+  dateTick = (v: any) => String(v).slice(5)        // 2026-11-30 -> 11-30
+  hourTick = (v: any) => String(v).split(':')[0]   // 00:00 -> 00
 }
