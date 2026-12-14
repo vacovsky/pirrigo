@@ -82,13 +82,32 @@
     margin: 0;
     font-size: 1rem;
     font-weight: 600;
+    color: #1f2937;
   }
 
   p {
     margin: 0;
     font-size: 0.8rem;
-    color: rgba(0, 0, 0, 0.55);
+    color: #9ca3af;
   }
+}
+
+/* ---------- minimal chart internals ----------
+   !important: ngx-charts injects its own component styles after ours at equal
+   specificity, and may set these as inline attrs — order isn't winnable cleanly. */
+
+::ng-deep svg .gridline-path {
+  stroke: #edeee9 !important;
+}
+
+::ng-deep svg .axis .tick line,
+::ng-deep svg .axis .tick path {
+  stroke: #e4e7e1 !important;
+}
+
+::ng-deep svg .axis .tick text {
+  fill: #9ca3af !important;
+  font-size: 11px;
 }
 
 .no-data {

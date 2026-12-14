@@ -49,6 +49,9 @@ func StartPirriWebApp() {
 				return
 			}
 		}
+		// index.html must revalidate or browsers pin users to stale builds;
+		// hashed assets (main.*.js etc.) are safe to cache — they change name per build.
+		w.Header().Set("Cache-Control", "no-cache")
 		http.ServeFile(w, r, SPAPath+"index.html")
 	})
 

@@ -13,7 +13,8 @@ export class AnalyticsComponent implements OnInit, AfterViewInit {
 
   chartData: Record<number, any> = {}
 
-  colorScheme = 'vivid'
+  // 'natural' = ngx-charts' muted earth-tone scheme (scheme input takes a name, not an array)
+  colorScheme = 'natural';
 
   // ngx-charts needs explicit pixel width; measure the chart area and keep it
   // in sync via ResizeObserver (fires on window resize AND when this tab
