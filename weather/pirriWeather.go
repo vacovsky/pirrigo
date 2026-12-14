@@ -130,7 +130,7 @@ func decideRainSkip(precip, intensity float64, fresh bool, thresholdIn float64) 
 func (w *Weather) RainSkip() RainStatus {
 	haURL := os.Getenv("PIRRIGO_HA_URL")
 	if haURL == "" {
-		haURL = "http://192.168.86.26:8123"
+		return RainStatus{Reason: "HA URL not configured (PIRRIGO_HA_URL)"}
 	}
 	token := os.Getenv("PIRRIGO_HA_TOKEN")
 	if token == "" {
@@ -138,7 +138,7 @@ func (w *Weather) RainSkip() RainStatus {
 	}
 	sensor := os.Getenv("PIRRIGO_TEMPEST_SENSOR")
 	if sensor == "" {
-		sensor = "st_00213436"
+		return RainStatus{Reason: "Tempest sensor not configured (PIRRIGO_TEMPEST_SENSOR)"}
 	}
 	threshold := 0.05
 	if v := os.Getenv("PIRRIGO_RAIN_SKIP_IN"); v != "" {

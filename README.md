@@ -11,10 +11,6 @@ Irrigation and garden management application, in Go and Angular 13.  Based on <a
 
 <a href="https://raw.githubusercontent.com/vacoj/pirrigo/master/screenshots/newui/calendar.JPG"><img src="https://raw.githubusercontent.com/vacoj/pirrigo/master/screenshots/newui/calendar.JPG" alt="Calendar"  height="500"></a>
 
-### Station Scheduler
-
-<a href="https://raw.githubusercontent.com/vacoj/pirrigo/master/screenshots/newui/scheduler.JPG"><img src="https://raw.githubusercontent.com/vacoj/pirrigo/master/screenshots/newui/scheduler.JPG" alt="Scheduler"  height="500"></a>
-
 ### History of Activity
 
 <a href="https://raw.githubusercontent.com/vacoj/pirrigo/master/screenshots/newui/history.JPG"><img src="https://raw.githubusercontent.com/vacoj/pirrigo/master/screenshots/newui/history.JPG" alt="History" height="500"></a>
@@ -64,8 +60,8 @@ When configured, PirriGo checks your yard's WeatherFlow Tempest station through 
 | Variable | Default | Purpose |
 |---|---|---|
 | `PIRRIGO_HA_TOKEN` | *(empty — feature off)* | HA long-lived access token; required |
-| `PIRRIGO_HA_URL` | `http://192.168.86.26:8123` | Home Assistant URL |
-| `PIRRIGO_TEMPEST_SENSOR` | `st_00213436` | station sensor prefix |
+| `PIRRIGO_HA_URL` | *(empty — feature off)* | Home Assistant URL, e.g. `http://homeassistant.local:8123` |
+| `PIRRIGO_TEMPEST_SENSOR` | *(empty — feature off)* | Tempest station sensor prefix, e.g. `st_XXXXXXXX` |
 | `PIRRIGO_RAIN_SKIP_IN` | `0.05` | skip threshold, inches of precip |
 
 See the live decision: `curl http://<host>:8090/weather/rain`. Every skip is logged as "Skipping scheduled watering — rain". On the Pi, add `PIRRIGO_HA_TOKEN` to your systemd unit (`Environment=` or `EnvironmentFile=`) — nothing else changes.
@@ -124,17 +120,17 @@ This application no longer supports MySQL.  Now it uses SQLite3
         "date_format": "2006-01-02 15:04:05"
     },
     "rabbitmq": {
-        "server": "192.168.111.50",
+        "server": "localhost",
         "port": "5672",
         "user": "rabbit",
-        "secret": "bunnyrabbit!!",
+        "secret": "***",
         "task_queue": "pirri_go_work_dev"
     },
     "sql": {
         "dbtype": "mysql",
         "server": "localhost",
         "user": "pirritesting",
-        "secret": "pirritesting",
+        "secret": "***",
         "db": "pirritesting",
         "port": "3306"
     },
@@ -149,7 +145,7 @@ This application no longer supports MySQL.  Now it uses SQLite3
     "web": {
         "port": "8001",
         "user": "demo",
-        "secret": "demo"
+        "secret": "***"
     },
     "weather": {
         "wunderground_key": "",

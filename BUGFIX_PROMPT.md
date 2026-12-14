@@ -427,7 +427,7 @@ cd /Users/joe/Projects/pirrigo/pirrigo-spa && npx ng build 2>&1
 
 ## MEDIUM BUG 18: Hardcoded IP address (pirrigo-spa/src/app/services/globals.service.ts:11)
 **File:** pirrigo-spa/src/app/services/globals.service.ts
-**Problem:** The API URL is hardcoded to `http://192.168.86.102`. The SPA should use relative URLs when served from the same origin as the backend.
+**Problem:** The API URL is hardcoded to `http://localhost`. The SPA should use relative URLs when served from the same origin as the backend.
 **Fix:** Change line 11 to use a relative URL:
 ```typescript
 public uriStem: string = ""
