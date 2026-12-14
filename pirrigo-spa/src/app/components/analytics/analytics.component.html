@@ -32,7 +32,7 @@
       [xAxis]="true" [yAxis]="true"
       [showXAxisLabel]="true" [showYAxisLabel]="true"
       xAxisLabel="Date" yAxisLabel="Minutes"
-      [timeline]="true" [curve]="true"
+      [timeline]="true"
       [results]="chartData[5]">
     </ngx-charts-line-chart>
   </mat-card>
@@ -46,7 +46,7 @@
           <p>Scheduled vs. manual runs</p>
         </div>
       </div>
-      <ngx-charts-bar-vertical *ngIf="hasData(1); else noData"
+      <ngx-charts-bar-vertical-2d *ngIf="hasData(1); else noData"
         [view]="[chartWidth / 2, 320]"
         [scheme]="colorScheme" [legend]="true"
         [xAxis]="true" [yAxis]="true"
@@ -54,7 +54,7 @@
         xAxisLabel="Zone" yAxisLabel="Minutes"
         [roundDomains]="true"
         [results]="chartData[1]">
-      </ngx-charts-bar-vertical>
+      </ngx-charts-bar-vertical-2d>
     </mat-card>
 
     <mat-card class="chart-card half">
@@ -65,7 +65,7 @@
           <p>When the system waters</p>
         </div>
       </div>
-      <ngx-charts-bar-vertical *ngIf="hasData(2); else noData"
+      <ngx-charts-bar-vertical-2d *ngIf="hasData(2); else noData"
         [view]="[chartWidth / 2, 320]"
         [scheme]="colorScheme" [legend]="true"
         [xAxis]="true" [yAxis]="true"
@@ -73,7 +73,7 @@
         xAxisLabel="Day" yAxisLabel="Minutes"
         [roundDomains]="true"
         [results]="chartData[2]">
-      </ngx-charts-bar-vertical>
+      </ngx-charts-bar-vertical-2d>
     </mat-card>
   </div>
 
@@ -85,7 +85,7 @@
         <p>Minutes per zone, per day</p>
       </div>
     </div>
-    <ngx-charts-bar-vertical *ngIf="hasData(3); else noData"
+    <ngx-charts-bar-vertical-2d *ngIf="hasData(3); else noData"
       [view]="[chartWidth, 340]"
       [scheme]="colorScheme" [legend]="true"
       [xAxis]="true" [yAxis]="true"
@@ -93,7 +93,7 @@
       xAxisLabel="Day" yAxisLabel="Minutes"
       [roundDomains]="true"
       [results]="chartData[3]">
-    </ngx-charts-bar-vertical>
+    </ngx-charts-bar-vertical-2d>
   </mat-card>
 
   <mat-card class="chart-card">
@@ -110,7 +110,7 @@
       [xAxis]="true" [yAxis]="true"
       [showXAxisLabel]="true" [showYAxisLabel]="true"
       xAxisLabel="Hour" yAxisLabel="Minutes"
-      [curve]="true" [gradient]="true"
+      [gradient]="true"
       [results]="chartData[4]">
     </ngx-charts-line-chart>
   </mat-card>
