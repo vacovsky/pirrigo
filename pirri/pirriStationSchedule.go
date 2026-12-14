@@ -69,6 +69,17 @@ func StartTaskMonitor() {
 }
 
 func sendFoundScheduleItems(items []StationSchedule) {
+	// seasonal snooze: user-paused watering until a date (Settings tab). Checked
+	// first — local, intentional, no network call. Manual runs are not gated.
+	var meta Metadata
+	if data.Service().DB.First(&meta).Error == nil && snoozeActive(meta.SnoozeUntil, time.Now()) {
+		if len(items) > 0 {
+			logging.Service().LogEvent("Skipping scheduled watering — seasonal snooze",
+				zap.String("until", meta.SnoozeUntil),
+				zap.Int("schedules", len(items)))
+		}
+		return
+	}
 	// rain-skip: check the yard's Tempest station once per batch, before any zone runs.
 	// Fail-open — if the weather source is down, watering proceeds normally.
 	if rs := weather.Service().RainSkip(); rs.Skip {

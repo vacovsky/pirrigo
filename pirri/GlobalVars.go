@@ -67,6 +67,10 @@ var (
 		// history
 		"/history": historyAllWeb,
 
+		// seasonal snooze
+		"/snooze":     snoozeGetWeb,
+		"/snooze/set": snoozeSetWeb,
+
 		// authentication and login page
 		"/login/verify": loginCheck,
 

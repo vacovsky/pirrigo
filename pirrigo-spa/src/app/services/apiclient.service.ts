@@ -118,4 +118,14 @@ export class ApiClientService {
     return this._http.get<ChartData>(uri)
   }
 
+  getSnooze(): Observable<any> {
+    const uri = `${this._globals.uriStem}/snooze`;
+    return this._http.get<any>(uri)
+  }
+
+  postSnooze(until: string): Observable<any> {
+    const uri = `${this._globals.uriStem}/snooze/set`;
+    return this._http.post<any>(uri, { snoozeUntil: until }, { headers: this._globals.headers })
+  }
+
 }

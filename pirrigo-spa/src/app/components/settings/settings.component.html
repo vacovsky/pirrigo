@@ -26,3 +26,31 @@
         </mat-form-field>
     </p>
 </mat-card>
+
+<mat-card>
+    <div class="card-head">
+        <mat-card-title>
+            <mat-icon class="title-icon">weather</mat-icon>
+            Seasonal Shut-Off
+        </mat-card-title>
+    </div>
+
+    <p class="settings-line" *ngIf="snoozed">
+        <mat-icon class="title-icon">pause_circle</mat-icon>
+        Scheduled watering is paused — resumes on <strong>{{snoozeUntil | date:'mediumDate'}}</strong>.
+        Manual runs still work.
+    </p>
+    <p class="settings-line" *ngIf="!snoozed">
+        Active — schedules run normally.
+    </p>
+
+    <p>
+        <mat-form-field appearance="outline">
+            <mat-label>Pause scheduled watering until</mat-label>
+            <input matInput type="date" [(ngModel)]="snoozeUntil">
+        </mat-form-field>
+        <button mat-raised-button color="primary" (click)="setSnooze()" [disabled]="!snoozeUntil">Set</button>
+        &nbsp;
+        <button mat-stroked-button (click)="clearSnooze()" *ngIf="snoozeUntil || snoozed">Clear</button>
+    </p>
+</mat-card>
