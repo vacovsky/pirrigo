@@ -40,7 +40,8 @@ func checkForTasks() {
 		dbType = "sqlite"
 	}
 	var nowString string
-	if dbType != "sqlite" {
+	// ponytail: sqlite3 is the driver name GormHelper registers; both spellings mean sqlite
+	if dbType != "sqlite" && dbType != "sqlite3" {
 		nowString = "NOW()"
 	} else {
 		nowString = "date('now')"
