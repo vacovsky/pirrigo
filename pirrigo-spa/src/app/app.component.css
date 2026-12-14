@@ -4,11 +4,15 @@
   flex-direction: column;
 }
 
+/* minimal-but-stylish: sticky white header, green accent up top, hairline below */
 .app-header {
-  background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 55%, #43a047 100%);
-  color: #fff;
-  padding: 16px 28px;
-  box-shadow: 0 2px 12px rgba(20, 50, 25, 0.3);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #ffffff;
+  border-top: 3px solid #2e7d32;
+  border-bottom: 1px solid #e4e7e1;
+  padding: 14px 28px;
 }
 
 .brand {
@@ -19,24 +23,35 @@
   margin: 0 auto;
 }
 
-.brand-icon {
-  font-size: 40px;
+.brand-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 40px;
   height: 40px;
-  opacity: 0.95;
+  border-radius: 12px;
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.brand-icon {
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
 }
 
 .brand-name {
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  color: #1f2937;
+  font-size: 1.35rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
   line-height: 1.2;
 }
 
 .brand-tag {
-  font-size: 0.75rem;
-  opacity: 0.75;
-  letter-spacing: 0.1em;
+  color: #9ca3af;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
@@ -53,10 +68,7 @@
   border-radius: 16px;
 }
 
-.tab-icon {
-  margin-right: 8px;
-}
-
 .mat-tab-label {
-  min-width: 110px;
+  min-width: 96px;
+  font-weight: 500;
 }

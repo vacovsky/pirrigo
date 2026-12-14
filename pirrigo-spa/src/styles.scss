@@ -28,11 +28,30 @@ body {
 body {
   margin: 0;
   font-family: Roboto, "Helvetica Neue", sans-serif;
-  background-color: #edf1ec;
+  background-color: #f4f5f2;
 }
 
-.mat-mdc-card {
+::selection {
+  background: #c8e6c9;
+}
+
+/* flat hairline cards — elevation only on hover
+   (mat-card.mat-mdc-card: beats Material's injected elevation, same-property cascade) */
+mat-card.mat-mdc-card {
   border-radius: 14px;
+  border: 1px solid #e4e7e1;
+  box-shadow: none;
+  transition: box-shadow 0.2s ease;
+}
+
+mat-card.mat-mdc-card:hover {
+  box-shadow: 0 4px 18px rgba(31, 41, 55, 0.07);
+}
+
+mat-card-title {
+  color: #1f2937;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 /* ---------- shared layout helpers ---------- */
