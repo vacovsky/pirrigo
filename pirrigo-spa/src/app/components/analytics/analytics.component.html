@@ -27,7 +27,7 @@
       </div>
     </div>
     <ngx-charts-line-chart *ngIf="hasData(5); else noData"
-      [view]="[chartWidth, 340]"
+      [view]="[fullChartW, 340]"
       [scheme]="colorScheme" [legend]="false"
       [xAxis]="true" [yAxis]="true"
       [showXAxisLabel]="true" [showYAxisLabel]="true"
@@ -47,8 +47,8 @@
         </div>
       </div>
       <ngx-charts-bar-vertical-2d *ngIf="hasData(1); else noData"
-        [view]="[chartWidth / 2, 320]"
-        [scheme]="colorScheme" [legend]="true"
+        [view]="[halfChartW, 320]"
+        [scheme]="colorScheme" [legend]="true" [legendPosition]="legendPos"
         [xAxis]="true" [yAxis]="true"
         [showXAxisLabel]="true" [showYAxisLabel]="true"
         xAxisLabel="Zone" yAxisLabel="Minutes"
@@ -67,8 +67,8 @@
         </div>
       </div>
       <ngx-charts-bar-vertical-2d *ngIf="hasData(2); else noData"
-        [view]="[chartWidth / 2, 320]"
-        [scheme]="colorScheme" [legend]="true"
+        [view]="[halfChartW, 320]"
+        [scheme]="colorScheme" [legend]="true" [legendPosition]="legendPos"
         [xAxis]="true" [yAxis]="true"
         [showXAxisLabel]="true" [showYAxisLabel]="true"
         xAxisLabel="Day" yAxisLabel="Minutes"
@@ -88,8 +88,8 @@
       </div>
     </div>
     <ngx-charts-bar-vertical-2d *ngIf="hasData(3); else noData"
-      [view]="[chartWidth, 340]"
-      [scheme]="colorScheme" [legend]="true"
+      [view]="[fullChartW, 340]"
+      [scheme]="colorScheme" [legend]="true" [legendPosition]="legendPos"
       [xAxis]="true" [yAxis]="true"
       [showXAxisLabel]="true" [showYAxisLabel]="true"
       xAxisLabel="Day" yAxisLabel="Minutes"
@@ -108,8 +108,8 @@
       </div>
     </div>
     <ngx-charts-line-chart *ngIf="hasData(4); else noData"
-      [view]="[chartWidth, 340]"
-      [scheme]="colorScheme" [legend]="true"
+      [view]="[fullChartW, 340]"
+      [scheme]="colorScheme" [legend]="true" [legendPosition]="legendPos"
       [xAxis]="true" [yAxis]="true"
       [showXAxisLabel]="true" [showYAxisLabel]="true"
       xAxisLabel="Hour" yAxisLabel="Minutes"

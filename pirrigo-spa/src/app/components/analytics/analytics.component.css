@@ -131,3 +131,10 @@
     font-size: 0.9rem;
   }
 }
+
+/* Bottom legends: ngx-charts pins .ngx-charts-outer to the view height, so
+   the legend row overflows below it. Let the wrapper grow so the legend
+   stays inside the card. */
+::ng-deep .chart-card .ngx-charts-outer {
+  height: auto !important;
+}

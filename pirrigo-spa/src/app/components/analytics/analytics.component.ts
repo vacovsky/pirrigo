@@ -1,4 +1,5 @@
 import { Component, OnInit, AfterViewInit, ViewChild, ElementRef } from '@angular/core';
+import { LegendPosition } from '@swimlane/ngx-charts';
 import { ApiClientService } from 'src/app/services/apiclient.service';
 import { ChartTransformService } from 'src/app/services/chart-transform.service';
 
@@ -16,11 +17,15 @@ export class AnalyticsComponent implements OnInit, AfterViewInit {
   // 'natural' = ngx-charts' muted earth-tone scheme (scheme input takes a name, not an array)
   colorScheme = 'natural';
 
-  // ngx-charts needs explicit pixel width; measure the chart area and keep it
-  // in sync via ResizeObserver (fires on window resize AND when this tab
-  // becomes visible — offsetWidth is 0 while the tab is hidden, which is why
-  // the old `[view]="[containerRef.offsetWidth, 350]"` rendered broken charts).
-  chartWidth = 600
+  // right-position legends eat 2 of ngx-charts' 12 columns (chart renders at
+  // 10/12 width); 'below' keeps the chart full-width like Daily Summary
+  legendPos = LegendPosition.Below;
+
+  // ngx-charts needs explicit pixel width. Measure each card's real content
+  // box — .chart-row stacks below 900px, so a flat "area/2" guess is wrong
+  // (and stale) in one mode or the other.
+  fullChartW = 600
+  halfChartW = 290
 
   @ViewChild('chartsArea') chartsArea?: ElementRef<HTMLElement>
 
@@ -40,10 +45,17 @@ export class AnalyticsComponent implements OnInit, AfterViewInit {
   }
 
   measure(): void {
-    const w = Math.floor(this.chartsArea?.nativeElement?.clientWidth ?? 0)
-    if (w > 100) {
-      this.chartWidth = w
+    const area = this.chartsArea?.nativeElement
+    if (!area || area.clientWidth < 100) return
+    // ponytail: card padding is 20px per side; clientWidth includes it
+    const cw = (sel: string) => {
+      const el = area.querySelector(sel) as HTMLElement | null
+      return el ? el.clientWidth - 40 : 0
     }
+    const full = cw('.chart-card:not(.half)')
+    const half = cw('.chart-card.half')
+    if (full > 100) this.fullChartW = full
+    if (half > 100) this.halfChartW = half
   }
 
   loadAllCharts(): void {
