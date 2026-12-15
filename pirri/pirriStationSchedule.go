@@ -47,7 +47,10 @@ func checkForTasks() {
 		nowString = "date('now')"
 	}
 	// sqlFilter = fmt.Sprintf("(start_date <= NOW() AND end_date > NOW()) AND %s=true AND start_time=%s",
-	sqlFilter := fmt.Sprintf("(start_date <= %s AND end_date > %s) AND %s = 1 AND start_time = %s",
+	// ponytail: substr(...,1,10) normalizes to YYYY-MM-DD so the text comparison
+	// works across stored formats (bare, "+0000 UTC", ISO) and same-day starts
+	// aren't excluded by the prefix rule. date('now') is UTC — matches display filter.
+	sqlFilter := fmt.Sprintf("(substr(start_date,1,10) <= %s AND substr(end_date,1,10) > %s) AND %s = 1 AND start_time = %s",
 		nowString,
 		nowString,
 		nowTime.Weekday(),

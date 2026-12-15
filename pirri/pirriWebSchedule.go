@@ -6,7 +6,6 @@ import (
 	"net/http"
 
 	//	"strconv"
-	"time"
 
 	"github.com/vacovsky/pirrigo/data"
 	"github.com/vacovsky/pirrigo/logging"
@@ -15,7 +14,8 @@ import (
 
 func stationScheduleAllWeb(rw http.ResponseWriter, req *http.Request) {
 	stationSchedules := []StationSchedule{}
-	data.Service().DB.Where("end_date > ? AND start_date <= ?", time.Now(), time.Now()).Order("start_date ASC").Find(&stationSchedules)
+	// date-only substr comparison: format-agnostic (see checkForTasks) and matches the scheduler's activity window
+	data.Service().DB.Where("substr(end_date,1,10) > date('now') AND substr(start_date,1,10) <= date('now')").Order("start_date ASC").Find(&stationSchedules)
 	blob, err := json.Marshal(&stationSchedules)
 	if err != nil {
 		logging.Service().LogError("Unable to retrieve station schedules via web interface.", zap.String("error", err.Error()))
