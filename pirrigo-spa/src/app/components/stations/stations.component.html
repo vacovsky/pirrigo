@@ -78,7 +78,7 @@
                     <mat-slider [discrete]="true" [displayWith]="formatSliderLabel"
                         [attr.aria-label]="'Run duration for ' + (station.Name || ('zone ' + station.ID))">
                         <input matSliderThumb min="1" max="120" step="1" [value]="runRequestRunTime"
-                            (change)="updateSliderValue($event)">
+                            (valueChange)="updateSliderValue($event)">
                     </mat-slider>
                 </div>
                 <button mat-flat-button color="primary" *ngIf="!isStationRunning(station)"

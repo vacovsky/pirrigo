@@ -49,7 +49,7 @@
   <div class="duration-row">
     <mat-label>Duration</mat-label>
     <mat-slider [discrete]="true" [displayWith]="formatSliderLabel">
-      <input matSliderThumb (change)="setDuration($event)" min="1" max="120" step="1" [value]="data.Duration / 60">
+      <input matSliderThumb (valueChange)="setDuration($event)" min="1" max="120" step="1" [value]="data.Duration / 60">
     </mat-slider>
     <span>{{ data.Duration / 60 }} min</span>
   </div>

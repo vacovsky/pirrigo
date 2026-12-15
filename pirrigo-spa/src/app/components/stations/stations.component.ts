@@ -166,7 +166,8 @@ export class StationsComponent implements OnInit {
   }
 
   updateSliderValue(event: any): void {
-    this.runRequestRunTime = event.value
+    // valueChange emits the number directly (native change events carry no .value)
+    this.runRequestRunTime = event
   }
 
   formatSliderLabel(value: number) {

@@ -61,6 +61,7 @@ export class CalendarComponent implements OnInit {
     let sch = new StationSchedule()
     sch.StartDate = moment(new Date().setHours(0, 0, 0, 0)).toDate();
     sch.EndDate = moment().add(15, "y").toDate();
+    sch.Duration = 900 // 15 min default — undefined/60 renders NaN in the dialog slider
     this.openDialog(sch)
   }
 
@@ -169,7 +170,8 @@ export class EditScheduleDialog implements OnInit, AfterViewInit {
   }
 
   setDuration(event: any): void {
-    this.data.Duration = event.value * 60
+    // valueChange emits the number directly (native change events carry no .value)
+    this.data.Duration = event * 60
   }
 
   formatSliderLabel(value: number) {
